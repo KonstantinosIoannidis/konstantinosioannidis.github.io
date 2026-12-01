@@ -9,7 +9,7 @@ permalink: /research/cold_start
 # excerpt: 'This paper is about the number 1. The number 2 is left for future work.'
 date: 2024-03-31
 # venue: 'Workshop on the Economics of Information Security'
-paperurl: '/files/research/cybersecurity.pdf'
+paperurl: '/files/research/cold_start.pdf'
 # appendixurl: '/files/publications/2024_weis.pdf'
 stage: "Preparing for submission"
 # funding: "Society for Experimental Finance ($4,000)"
