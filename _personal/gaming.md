@@ -52,6 +52,10 @@ permalink: /personal/gaming
     <img src="/files/images/gaming/pokemon_lets_go_pikachu.jpg" alt="Pokémon Let's Go Pokédex">
     <p class="carousel-caption">Pokémon Let's Go Pikachu Pokédex</p>
 </div>
+<div class="carousel-item">
+    <img src="/files/images/gaming/pokemon_fire_red.jpg" alt="Pokémon Fire Red Pokédex">
+    <p class="carousel-caption">Pokémon Fire Red Pokédex</p>
+</div>
     </div>
     <button class="prev" onclick="moveCarousel('carousel1', -1)">&#10094;</button>
     <button class="next" onclick="moveCarousel('carousel1', 1)">&#10095;</button>
