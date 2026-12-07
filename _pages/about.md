@@ -20,7 +20,7 @@ redirect_from:
 </style>
 
 <p align="justify">
-  I am Konstantinos Ioannidis, a Research Associate (postdoc) at the <a href="https://www.econ.cam.ac.uk/" target="_blank">University of Cambridge</a>. I obtained my PhD in Economics from the University of Amsterdam. <b>I am on the 2026/27 academic job market.</b> You can find my CV <a href="/files/cv_ioannidis.pdf" target="_blank">CV here</a>.
+  I am Konstantinos Ioannidis, a Research Associate (postdoc) at the <a href="https://www.econ.cam.ac.uk/" target="_blank">University of Cambridge</a>. I obtained my PhD in Economics from the University of Amsterdam. <b>I am on the 2026/27 academic job market.</b> You can find my <a href="/files/cv_ioannidis.pdf" target="_blank">CV</a> here.
 </p>
 
 <p align="justify">

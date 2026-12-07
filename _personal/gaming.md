@@ -87,6 +87,9 @@ permalink: /personal/gaming
     <p class="carousel-caption">Spyro Reignited Trilogy</p>
 </div>
 <div class="carousel-item">
+    <img src="/files/images/gaming/super_mario_world_2_yoshis_island.jpg" alt="Super Mario World 2 - Yoshi's Island">
+    <p class="carousel-caption">Super Mario World 2 - Yoshi's Island</p>
+</div><div class="carousel-item">
     <img src="/files/images/gaming/super_mario_world.jpg" alt="Super Mario World">
     <p class="carousel-caption">Super Mario World</p>
 </div>
