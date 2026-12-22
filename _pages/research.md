@@ -22,10 +22,7 @@ author_profile: true
   <li>
     <a href="{{ post.permalink | default: post.url }}"><b>{{ post.title }}</b></a><br>
     {% if post.stage %}<i>{{ post.stage }}.</i>{% endif %}
-    {% if post.coauthors != nil and post.coauthors != "" %}
-    <br>(with {{ post.coauthors }}){% endif %}
-    <br>
-    {{ post.summary }}
+    {% if post.coauthors != nil and post.coauthors != "" %}(with {{ post.coauthors }}){% endif %}
     {% if post.paperurl %}<a href="{{ post.paperurl }}" target="_blank" class="btn">PDF</a>{% endif %}
   </li>
   {% endfor %}
