@@ -1,7 +1,5 @@
 ---
 title: "Being a video game completionist &rarr; a better academic?"
-collection: personal
-permalink: /personal/gaming
 ---
 
 <p align="justify">While I cannot claim which direction the causality goes, completing a video game 100% and publishing an academic paper share striking parallels. Both require resilience (gamers: challenging levels, researchers: overcoming rejections), patience (gamers: unlocking achievements, researchers: rewriting and revising), attention to detail (gamers: complex mechanics, researchers: precise writing), and the ability to learn from setbacks (gamers: adapting strategies after failure, researchers: incorporate feedback).</p>

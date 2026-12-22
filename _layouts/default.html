@@ -1,31 +1,76 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | strip_html }} - {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.abstract | default: site.description | strip_html | truncate: 200 | escape }}">
+  <meta property="og:title" content="{{ page.title | default: site.title | strip_html | escape }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/files/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/files/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Light or dark: the visitor's last choice, otherwise their computer's setting
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved !== "light" && saved !== "dark")
+      saved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = saved;
+    function toggleTheme() {
+      var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    }
+    function toggleOpen(button) {
+      button.setAttribute("aria-expanded", button.parentElement.classList.toggle("open"));
+    }
+  </script>
+</head>
+<body>
 
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+<header class="top">
+  <nav class="wrap">
+    <a class="name{% if page.url == '/' %} selected{% endif %}" href="/">{{ site.title }}</a>
+    <button class="menu-button" onclick="toggleOpen(this)" aria-expanded="false" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <div class="menu">
+      {% for item in site.menu %}
+      <a{% if page.url contains item.url %} class="selected"{% endif %} href="{{ item.url }}">{{ item.name }}</a>
+      {% endfor %}
     </div>
+    <button class="theme-button" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="fas"></i></button>
+  </nav>
+</header>
 
-    {% include scripts.html %}
+<div class="wrap columns">
+  <aside>
+    <img class="photo" src="{{ site.profile.photo }}" alt="{{ site.title }}">
+    <div class="who">
+      <h3>{{ site.profile.heading }}</h3>
+      <p>{{ site.profile.role }}</p>
+    </div>
+    <div class="follow">
+      <button class="btn-outline" onclick="toggleOpen(this)" aria-expanded="false">Follow</button>
+      <ul>
+        <li><i class="fas fa-building-columns"></i>{{ site.profile.employer }}</li>
+        {% for link in site.social %}
+        <li><a href="{{ link.url }}"{% unless link.url contains "mailto:" %} target="_blank"{% endunless %}>{% if link.icon contains "/" %}<img src="{{ link.icon }}" alt="">{% else %}<i class="{{ link.icon }}"></i>{% endif %}{{ link.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
 
-  </body>
+  <main class="{{ page.collection }}">
+    {% if page.title %}<h1>{{ page.title }}</h1>{% endif %}
+{{ content }}
+  </main>
+</div>
+
+<footer><div class="wrap">&copy; {{ site.time | date: "%Y" }} {{ site.title }}. Website last updated {{ site.time | date: "%Y-%m-%d" }}</div></footer>
+
+</body>
 </html>

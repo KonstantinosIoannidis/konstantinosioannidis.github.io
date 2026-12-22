@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stayin' alive: How global stolen data markets thrive on Telegram - Konstantinos Ioannidis</title>
+  <meta name="description" content="Stolen data act as a catalyst for many cybercriminal activities, such as spam campaigns, spear phishing, and identity theft. Studying online communities that serve stolen data helps combat those cr...">
+  <meta property="og:title" content="Stayin&#39; alive: How global stolen data markets thrive on Telegram">
+  <meta property="og:site_name" content="Konstantinos Ioannidis">
+  <meta property="og:url" content="http://localhost:4000/publications/2026_usenix">
+  <link rel="canonical" href="http://localhost:4000/publications/2026_usenix">
+  <link rel="icon" href="/files/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/files/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Light or dark: the visitor's last choice, otherwise their computer's setting
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved !== "light" && saved !== "dark")
+      saved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = saved;
+    function toggleTheme() {
+      var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    }
+    function toggleOpen(button) {
+      button.setAttribute("aria-expanded", button.parentElement.classList.toggle("open"));
+    }
+  </script>
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap">
+    <a class="name" href="/">Konstantinos Ioannidis</a>
+    <button class="menu-button" onclick="toggleOpen(this)" aria-expanded="false" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <div class="menu">
+      
+      <a href="/cv/">CV</a>
+      
+      <a class="selected" href="/publications/">Publications</a>
+      
+      <a href="/research/">Research</a>
+      
+      <a href="/talks/">Talks</a>
+      
+      <a href="/teaching/">Teaching</a>
+      
+      <a href="/personal/">Personal</a>
+      
+    </div>
+    <button class="theme-button" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="fas"></i></button>
+  </nav>
+</header>
+
+<div class="wrap columns">
+  <aside>
+    <img class="photo" src="/files/images/profile.jpeg" alt="Konstantinos Ioannidis">
+    <div class="who">
+      <h3>Experimental Economist</h3>
+      <p>Postdoctoral Researcher</p>
+    </div>
+    <div class="follow">
+      <button class="btn-outline" onclick="toggleOpen(this)" aria-expanded="false">Follow</button>
+      <ul>
+        <li><i class="fas fa-building-columns"></i>University of Cambridge</li>
+        
+        <li><a href="mailto:ioannidis.a.konstantinos@gmail.com"><i class="fas fa-envelope"></i>Email</a></li>
+        
+        <li><a href="/files/cv_ioannidis.pdf" target="_blank"><i class="fas fa-address-card"></i>CV</a></li>
+        
+        <li><a href="https://scholar.google.com/citations?user=oYiMcNYAAAAJ" target="_blank"><i class="ai ai-google-scholar"></i>Google Scholar</a></li>
+        
+        <li><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=3815751" target="_blank"><i class="ai ai-ssrn"></i>SSRN</a></li>
+        
+        <li><a href="https://bsky.app/profile/doctoriw.eurosky.social" target="_blank"><i class="fab fa-bluesky"></i>Bluesky</a></li>
+        
+        <li><a href="https://www.linkedin.com/in/konstantinos-ioannidis-ba239891/" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a></li>
+        
+      </ul>
+    </div>
+  </aside>
+
+  <main class="publications">
+    <h1>Stayin' alive: How global stolen data markets thrive on Telegram</h1>
+
+
+<p><b><i>Published</i></b>: USENIX Security Symposium, 2026</p>
+<p><b><i>Authors</i></b>: Tina Marjanov, Taro Tsuchiya, Konstantinos Ioannidis, Jack Hughes, Nicolas Christin, Alice Hutchings</p>
+
+
+<p><b>Links</b>:
+  <a class="btn" href="/files/publications/2026_usenix.pdf" target="_blank">PDF</a>
+  
+  <a class="btn" href="https://www.usenix.org/conference/usenixsecurity26/presentation/marjanov" target="_blank">Link</a>
+  
+  
+  
+</p>
+
+<p><b><i>Abstract</i></b>: Stolen data act as a catalyst for many cybercriminal activities, such as spam campaigns, spear phishing, and identity theft. Studying online communities that serve stolen data helps combat those criminal activities. While anonymous marketplaces and forums have traditionally been the primary venue for stolen data, the chat-based messaging application Telegram has emerged as a popular alternative. Given Telegram's increased accessibility to the general public, it remains unclear how stolen data communities adapt their operations to this platform, circumvent moderation efforts, and create resilient communities. In this work, we characterize: i) where stolen data communities appear within Telegram's ecosystem, ii) what types of stolen data they offer, iii) where they operate from, and iv) how they evade detection. This paper offers four main contributions. First, we provide one of the largest longitudinal datasets of Telegram stolen data channels. Over one year, we manually curate 1,521 channels and collect 14 million messages and 3.6 million shared files. We show that the stolen data communities are largely disjoint from other communities on Telegram. Second, we categorize the types of stolen data with the aim of understanding the potential cybercrime they enable. Third, while existing literature focuses on English-speaking communities, we find that many channels operate in non-English languages and source stolen data from non-English markets. Fourth, those communities deploy various techniques to evade regulation. Notably, gateway channels that provide links to other stolen data channels play a crucial role in increasing longevity and growth rate. We conclude by providing implications not only for academic researchers but also for Telegram and law enforcement agencies across different jurisdictions seeking to monitor and moderate those activities.</p>
+
+
+
+
+
+
+
+
+
+  </main>
+</div>
+
+<footer><div class="wrap">&copy; 2026 Konstantinos Ioannidis. Website last updated 2026-12-22</div></footer>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talk Map - Konstantinos Ioannidis</title>
+  <meta name="description" content="Konstantinos Ioannidis&#39;s academic portfolio">
+  <meta property="og:title" content="Talk Map">
+  <meta property="og:site_name" content="Konstantinos Ioannidis">
+  <meta property="og:url" content="http://localhost:4000/talkmap/">
+  <link rel="canonical" href="http://localhost:4000/talkmap/">
+  <link rel="icon" href="/files/images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/files/images/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Light or dark: the visitor's last choice, otherwise their computer's setting
+    var saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (saved !== "light" && saved !== "dark")
+      saved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = saved;
+    function toggleTheme() {
+      var next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    }
+    function toggleOpen(button) {
+      button.setAttribute("aria-expanded", button.parentElement.classList.toggle("open"));
+    }
+  </script>
+</head>
+<body>
+
+<header class="top">
+  <nav class="wrap">
+    <a class="name" href="/">Konstantinos Ioannidis</a>
+    <button class="menu-button" onclick="toggleOpen(this)" aria-expanded="false" aria-label="Menu"><i class="fas fa-bars"></i></button>
+    <div class="menu">
+      
+      <a href="/cv/">CV</a>
+      
+      <a href="/publications/">Publications</a>
+      
+      <a href="/research/">Research</a>
+      
+      <a href="/talks/">Talks</a>
+      
+      <a href="/teaching/">Teaching</a>
+      
+      <a href="/personal/">Personal</a>
+      
+    </div>
+    <button class="theme-button" onclick="toggleTheme()" aria-label="Switch between light and dark"><i class="fas"></i></button>
+  </nav>
+</header>
+
+<div class="wrap columns">
+  <aside>
+    <img class="photo" src="/files/images/profile.jpeg" alt="Konstantinos Ioannidis">
+    <div class="who">
+      <h3>Experimental Economist</h3>
+      <p>Postdoctoral Researcher</p>
+    </div>
+    <div class="follow">
+      <button class="btn-outline" onclick="toggleOpen(this)" aria-expanded="false">Follow</button>
+      <ul>
+        <li><i class="fas fa-building-columns"></i>University of Cambridge</li>
+        
+        <li><a href="mailto:ioannidis.a.konstantinos@gmail.com"><i class="fas fa-envelope"></i>Email</a></li>
+        
+        <li><a href="/files/cv_ioannidis.pdf" target="_blank"><i class="fas fa-address-card"></i>CV</a></li>
+        
+        <li><a href="https://scholar.google.com/citations?user=oYiMcNYAAAAJ" target="_blank"><i class="ai ai-google-scholar"></i>Google Scholar</a></li>
+        
+        <li><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=3815751" target="_blank"><i class="ai ai-ssrn"></i>SSRN</a></li>
+        
+        <li><a href="https://bsky.app/profile/doctoriw.eurosky.social" target="_blank"><i class="fab fa-bluesky"></i>Bluesky</a></li>
+        
+        <li><a href="https://www.linkedin.com/in/konstantinos-ioannidis-ba239891/" target="_blank"><i class="fab fa-linkedin"></i>LinkedIn</a></li>
+        
+      </ul>
+    </div>
+  </aside>
+
+  <main class="">
+    <h1>Talk Map</h1>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<div id="talkmap"></div>
+
+<script>
+  // Every talk file that has a latitude (online talks have none)
+  const talks = [
+    
+    
+    {title: "CeDEx-CBESS-CREED Annual Meeting", year: 2018, city: "Norwich", country: "UK", position: [52.6309, 1.2974]},
+    
+    {title: "Economic Science Association European Meeting", year: 2019, city: "Dijon", country: "France", position: [47.328, 5.041]},
+    
+    {title: "CeDEx-CBESS-CREED Annual Meeting", year: 2019, city: "Amsterdam", country: "Netherlands", position: [52.3722, 4.8939]},
+    
+    {title: "12<sup>th</sup> Annual Conference of the European Association of Psychology and Law", year: 2019, city: "Santiago de Compostela", country: "Spain", position: [42.88, -8.545]},
+    
+    {title: "36<sup>th</sup> Annual Conference of the European Association of Law and Economics", year: 2019, city: "Tel Aviv", country: "Israel", position: [32.114, 34.804]},
+    
+    {title: "Economic Science Association European Meeting", year: 2022, city: "Bologna", country: "Italy", position: [44.497, 11.353]},
+    
+    {title: "Economic Science Association Global Meeting", year: 2023, city: "Lyon", country: "France", position: [45.751, 4.838]},
+    
+    {title: "Economic Science Association European Meeting", year: 2023, city: "Exeter", country: "UK", position: [50.737, -3.535]},
+    
+    {title: "BUE-EBEL 3<sup>rd</sup> Annual International Meeting In Behavioural and Experimental Economics", year: 2023, city: "Cairo", country: "Egypt", position: [30.044, 31.236]},
+    
+    {title: "13<sup>th</sup> Southern Europe Experimental Team Meeting", year: 2024, city: "Malaga", country: "Spain", position: [36.72, -4.416]},
+    
+    {title: "23<sup>rd</sup> Workshop on the Economics of Information Security", year: 2024, city: "Dallas", country: "USA", position: [32.986, -96.75]},
+    
+    {title: "14<sup>th</sup> Annual Society for Experimental Finance Conference", year: 2024, city: "Stavanger", country: "Norway", position: [58.937, 5.698]},
+    
+    {title: "10<sup>th</sup> Annual Conference on Contests: Theory and Evidence", year: 2024, city: "Reading", country: "UK", position: [51.44, -0.943]},
+    
+    {title: "WU Vienna Economics Seminar", year: 2024, city: "Vienna", country: "Austria", position: [48.21719, 16.35325]},
+    
+    {title: "1<sup>st</sup> Annual Conference of UK-based Behavioural and Experimental Economists", year: 2024, city: "Leicester", country: "UK", position: [52.622, -1.124]},
+    
+    {title: "48<sup>th</sup> International Association for Research in Economic Psychology", year: 2024, city: "Dundee", country: "UK", position: [56.458, -2.982]},
+    
+    {title: "39<sup>th</sup> Meeting of the European Economic Association", year: 2024, city: "Rotterdam", country: "Netherlands", position: [51.917, 4.526]},
+    
+    {title: "University of Exeter Behavioural and Experimental Economics Seminar", year: 2024, city: "Exeter", country: "UK", position: [50.737, -3.535]},
+    
+    {title: "University of Pittsburgh Behavioral/Experimental Seminar", year: 2025, city: "Pittsburgh", country: "USA", position: [40.4445, -79.9547]},
+    
+    {title: "Tepper School of Business Economics Seminar", year: 2025, city: "Pittsburgh", country: "USA", position: [40.44513, -79.94537]},
+    
+    {title: "Tepper School of Business Economics Seminar", year: 2025, city: "Pittsburgh", country: "USA", position: [40.44513, -79.94537]},
+    
+    {title: "University of San Francisco Economics Seminar", year: 2025, city: "San Francisco", country: "USA", position: [37.77944, -122.45194]},
+    
+    {title: "13<sup>th</sup> Oligo Workshop", year: 2025, city: "Cambridge", country: "UK", position: [52.205, 0.113]},
+    
+    {title: "15<sup>th</sup> Annual Society for Experimental Finance Conference", year: 2025, city: "Maastricht", country: "Netherlands", position: [50.847, 5.688]},
+    
+    {title: "2<sup>nd</sup> Annual Conference of UK-based Behavioural and Experimental Economists", year: 2025, city: "Sheffield", country: "UK", position: [53.381, -1.488]},
+    
+    {title: "2<sup>nd</sup> Summer School in Cognitive Foundations of Decision-Making", year: 2025, city: "Ghent", country: "Belgium", position: [51.0536, 3.7253]},
+    
+    {title: "Economic Science Association European Meeting", year: 2025, city: "Brno", country: "Czechia", position: [49.199, 16.605]},
+    
+    {title: "77<sup>th</sup> Econometric Society European Meeting", year: 2026, city: "Dublin", country: "Ireland", position: [53.305, -6.22]},
+    
+    {title: "Economic Science Association European Meeting", year: 2026, city: "Barcelona", country: "Spain", position: [41.389, 2.197]},
+    
+    {title: "Economic Science Association European Meeting", year: 2026, city: "Barcelona", country: "Spain", position: [41.389, 2.197]},
+    
+    {title: "Society for Experimental Finance North America Regional Conference", year: 2027, city: "Salt Lake City", country: "USA", position: [40.762, -111.844]},
+    
+  ];
+
+  // One pin per city. An event with the same title and year is listed once,
+  // even if several papers were presented there.
+  const cities = {};
+  talks.forEach(function (talk) {
+    const name = talk.city + ", " + talk.country;
+    if (!cities[name]) cities[name] = {position: talk.position, events: new Set()};
+    cities[name].events.add(talk.title + " (" + talk.year + ")");
+  });
+
+  const map = L.map("talkmap", {minZoom: 2, maxZoom: 8, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution: "&copy; OpenStreetMap contributors", noWrap: true}).addTo(map);
+
+  for (const name in cities) {
+    const events = Array.from(cities[name].events, event => "<li>" + event + "</li>").join("");
+    L.marker(cities[name].position).addTo(map).bindPopup("<b>" + name + "</b><ul>" + events + "</ul>");
+  }
+  map.fitBounds(Object.values(cities).map(city => city.position), {padding: [50, 50], maxZoom: 4});
+</script>
+
+  </main>
+</div>
+
+<footer><div class="wrap">&copy; 2026 Konstantinos Ioannidis. Website last updated 2026-12-22</div></footer>
+
+</body>
+</html>

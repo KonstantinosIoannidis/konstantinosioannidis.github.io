@@ -1,0 +1,116 @@
+/* ---------- Colours ---------- */
+:root {
+  --background: #fff;
+  --footer: #f2f3f3;
+  --text: #494e52;
+  --faint: #bdc1c4;
+  --line: #f2f3f3;
+  --link: #52adc8;
+  --button: #2f7f93;
+}
+[data-theme="dark"] {
+  --background: #474747;
+  --footer: #474747;
+  --text: #fff;
+  --faint: #f3f3f3;
+  --line: #bdc1c4;
+  --link: #0ea1c5;
+  --button: #0ea1c5;
+}
+
+/* ---------- Text ---------- */
+* { box-sizing: border-box; }
+html { font-size: 16px; background: var(--background); }
+body {
+  margin: 0;
+  padding: 70px 0 6em;
+  color: var(--text);
+  font-family: -apple-system, "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+h1, h2, h3 { margin: 2em 0 0.5em; line-height: 1.2; }
+h1 { margin-top: 0; font-size: 1.563em; }
+h2 { font-size: 1.25em; }
+h3 { font-size: 1em; }
+p { margin: 0 0 1.3em; }
+li { margin-bottom: 0.5em; }
+main > p:not([align]) { text-align: justify; }
+a { color: var(--link); }
+img { max-width: 100%; vertical-align: middle; }
+sup { line-height: 0; }
+video { display: block; width: 800px; max-width: 100%; margin: 20px auto; border-radius: 10px; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+main.personal h2 { padding-bottom: 0.5em; border-bottom: 1px solid var(--line); }
+
+.btn, .btn-outline {
+  display: inline-block;
+  margin-bottom: 0.25em;
+  padding: 0.5em 1em;
+  font-size: 0.75em;
+  font-weight: bold;
+  border-radius: 4px;
+}
+.btn { color: #fff; background: var(--button); text-decoration: none; }
+.btn:hover { background: #333; }
+.btn-outline { border: 1px solid var(--faint); }
+
+/* ---------- Page frame ---------- */
+.wrap { max-width: 925px; margin: 0 auto; padding: 0 1em; }
+.columns { margin-top: 2em; }
+
+.top { position: fixed; z-index: 2000; top: 0; width: 100%; background: var(--background); border-bottom: 1px solid var(--line); }
+.top nav { display: flex; flex-wrap: wrap; align-items: center; min-height: 58px; }
+.top a { padding: 0.5rem 0; margin-right: 2rem; color: var(--text); text-decoration: none; border-bottom: 2px solid transparent; }
+.top a:hover { border-color: var(--faint); }
+.top a.selected { font-weight: bold; border-color: var(--text); }
+.top .name { font-weight: bold; }
+.menu-button { display: none; }
+.theme-button i::before { content: "\f185"; }
+[data-theme="dark"] .theme-button i::before { content: "\f186"; }
+
+footer { position: fixed; z-index: 1000; bottom: 0; width: 100%; padding: 1em 0; color: var(--text); background: var(--footer); border-top: 1px solid var(--faint); font-size: 0.6875em; }
+
+/* ---------- Profile panel ---------- */
+aside h3 { margin: 10px 0; font-size: 1em; }
+aside p, aside li { font-size: 0.75em; }
+aside ul { list-style: none; margin: 0; padding: 0; }
+aside li { margin-bottom: 9px; white-space: nowrap; }
+aside li a { color: inherit; text-decoration: none; }
+aside li a:hover { text-decoration: underline; }
+aside li i { width: 1.25em; margin-right: 0.8em; text-align: center; }
+aside li img { width: auto; height: 1em; margin-right: 0.8em; }
+aside .photo { width: 100%; max-width: 175px; padding: 5px; border: 1px solid var(--line); border-radius: 50%; }
+.follow .btn-outline { display: none; }
+.fa-bluesky { color: #1184fe; }
+.fa-linkedin { color: #007bb6; }
+
+/* ---------- Talk map ---------- */
+#talkmap { height: 700px; max-height: 75vh; border: 1px solid #ddd; }
+#talkmap ul { margin: 8px 0 0; padding-left: 18px; }
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 768px) { html { font-size: 18px; } }
+@media (min-width: 1280px) { .wrap { max-width: 1280px; } }
+@media (min-width: 925px) {
+  .columns { display: grid; grid-template-columns: minmax(170px, 15.3%) minmax(0, 1fr); gap: 5%; }
+  aside { position: sticky; top: 90px; align-self: start; max-height: calc(100vh - 140px); overflow-y: auto; }
+}
+
+/* ---------- Phones and small tablets ---------- */
+@media (max-width: 924px) {
+  .menu-button { display: block; order: 2; margin-left: auto; }
+  .theme-button { order: 1; margin-left: auto; }
+  .menu-button { margin-left: 0; }
+  .menu { display: none; order: 3; width: 100%; padding-bottom: 0.5em; }
+  .open > .menu { display: block; }
+  .menu a { display: block; margin: 0; }
+  .menu a.selected { border-color: transparent; }
+
+  aside { display: flex; align-items: center; gap: 15px; margin-bottom: 2em; }
+  aside .photo { width: 60px; padding: 0; border: 0; }
+  aside h3, aside p { margin: 0 0 4px; }
+  .follow { position: relative; margin-left: auto; }
+  .follow .btn-outline { display: block; }
+  .follow ul { display: none; position: absolute; z-index: 10; right: 0; margin-top: 8px; padding: 14px; background: var(--background); border: 1px solid var(--faint); border-radius: 4px; }
+  .follow.open ul { display: block; }
+}

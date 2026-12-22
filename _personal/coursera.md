@@ -1,7 +1,5 @@
 ---
 title: "My Coursera adventures"
-collection: personal
-permalink: /personal/coursera
 ---
 
 <p align="justify">I discovered the world of MOOC (Massive Online Open Courses) when I enrolled on my first one in November of 2012. It was a course on Coursera platform called Introduction to Astronomy offered by Duke University and taught by Ronen Plesser. I got immediatelly hooked and was amazed about the variety of topics one could learn about. The journey through knowledge was both stimulating as well as addictive and lasted until the summer of 2015. I completed a range of courses during that time.</p>
@@ -71,4 +69,3 @@ Mathematics & Statistics
 * <img src="/files/images/coursera/questionnaire.jpg" width="50" height="50"> Questionnaire Design for Social Surveys (University of Maryland)
 * <img src="/files/images/coursera/fmri.jpg" width="50" height="50"> Statistical Analysis of fMRI Data (Johns Hopkins University)
 * <img src="/files/images/coursera/statistics.jpg" width="50" height="50"> Statistics: Making Sense of Data (University of Toronto)
-

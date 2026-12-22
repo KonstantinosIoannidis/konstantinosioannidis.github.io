@@ -1,6 +1,5 @@
 ---
 title: "Useful resources"
-collection: personal
 permalink: /personal/resources/
 ---
 
@@ -33,4 +32,3 @@ Do it yourself tips
 * <a href="https://github.com/benjann/violinplot" target="_blank">Violin Plots with Stata</a>
 * <a href="https://www.stata.com/features/overview/add-your-own-power-and-sample-size-methods/" target="_blank">Custom power commands into Stata</a>
 * <a href="https://researcher-help.prolific.com/en/article/fbbd36" target="_blank">Qualtrics & Prolific Integration Guide</a>
-

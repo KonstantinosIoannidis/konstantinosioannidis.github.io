@@ -1,0 +1,12 @@
+{% comment %} Lists the talks of one category, newest first. Same title and year = same event, shown once. {% endcomment %}
+{% assign talks = site.talks | where: "category", include.category | sort: "date" | reverse %}
+{% assign seen = "" | split: "" %}
+<ul>
+{% for talk in talks %}
+{% capture event %}{{ talk.title }} {{ talk.date | date: "%Y" }}{% endcapture %}
+{% unless seen contains event %}
+{% assign seen = seen | push: event %}
+<li><i>{{ talk.title }}</i> ({{ talk.location }}, {{ talk.date | date: "%Y" }})</li>
+{% endunless %}
+{% endfor %}
+</ul>

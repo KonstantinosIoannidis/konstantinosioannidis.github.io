@@ -1,0 +1,37 @@
+---
+title: Talk Map
+permalink: /talkmap/
+---
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<div id="talkmap"></div>
+
+<script>
+  // Every talk file that has a latitude (online talks have none)
+  const talks = [
+    {% assign talks = site.talks | sort: "date" %}
+    {% for talk in talks %}{% if talk.latitude %}
+    {title: {{ talk.title | jsonify }}, year: {{ talk.date | date: "%Y" }}, city: {{ talk.location | jsonify }}, country: {{ talk.country | jsonify }}, position: [{{ talk.latitude }}, {{ talk.longitude }}]},
+    {% endif %}{% endfor %}
+  ];
+
+  // One pin per city. An event with the same title and year is listed once,
+  // even if several papers were presented there.
+  const cities = {};
+  talks.forEach(function (talk) {
+    const name = talk.city + ", " + talk.country;
+    if (!cities[name]) cities[name] = {position: talk.position, events: new Set()};
+    cities[name].events.add(talk.title + " (" + talk.year + ")");
+  });
+
+  const map = L.map("talkmap", {minZoom: 2, maxZoom: 8, maxBounds: [[-85, -180], [85, 180]], maxBoundsViscosity: 1});
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution: "&copy; OpenStreetMap contributors", noWrap: true}).addTo(map);
+
+  for (const name in cities) {
+    const events = Array.from(cities[name].events, event => "<li>" + event + "</li>").join("");
+    L.marker(cities[name].position).addTo(map).bindPopup("<b>" + name + "</b><ul>" + events + "</ul>");
+  }
+  map.fitBounds(Object.values(cities).map(city => city.position), {padding: [50, 50], maxZoom: 4});
+</script>

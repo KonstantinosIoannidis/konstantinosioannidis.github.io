@@ -1,7 +1,5 @@
 ---
 title: "The road to PhD"
-collection: personal
-permalink: /personal/road_to_phd
 ---
 
 <p align="justify">Life started in Kozani, Greece in 1988 where I stayed until I finished high school. As a teenager I had one big passion, mathematics. During high school, I was always eager to go beyond the topics covered in maths textbook. I participated in mathematical competitions and succeeded at province level (2004, 2005) as well as national level (2003).</p>
